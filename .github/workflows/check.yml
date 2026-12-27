@@ -1,0 +1,25 @@
+name: Check
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: npm test
+      - name: Draw it at a few sizes
+        run: for stars in 0 30 300 3000; do npm run --silent draw $stars; done
+      - uses: actions/upload-artifact@v7
+        with:
+          name: What it looks like with this change
+          path: zooid-*.svg

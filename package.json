@@ -1,0 +1,14 @@
+{
+  "name": "zooid",
+  "version": "0.1.0",
+  "description": "One living creature, made of everyone who stars it.",
+  "type": "module",
+  "license": "MIT",
+  "private": true,
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "start": "node bin/serve.js",
+    "test": "node --test",
+    "draw": "node bin/draw.js"
+  }
+}
