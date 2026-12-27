@@ -43,6 +43,32 @@ const turned = (yaw, pitch, roll = 0) => {
 };
 const nearer = (now, goal, speed, seconds) => mix(goal, now, Math.exp(-speed * seconds));
 
+/**
+ * Gives slow devices fewer pixels instead of fewer frames. Some browsers hold every page to 30 frames
+ * a second, for example to save battery. Fewer pixels don't help there, so it goes back to all of them.
+ */
+class Pace {
+  constructor(sea) {
+    Object.assign(this, { sea, frames: 0, time: 0, before: 0, done: false });
+  }
+
+  watch(seconds) {
+    if (this.done || !seconds) return;
+    this.frames++;
+    this.time += seconds;
+    if (this.time < 1.5) return;
+    const average = this.time / this.frames;
+    Object.assign(this, { frames: 0, time: 0 });
+    if (this.before && average > this.before * 0.9) {
+      this.sea.quality = 1;
+      this.done = true;
+    } else if (average > 0.026 && this.sea.quality > 0.5) {
+      this.before = average;
+      this.sea.quality -= 0.2;
+    } else this.before = 0;
+  }
+}
+
 function start(colony) {
   const sea = new Sea($("sea"));
   const turn = colony.fork ? tint(colony.repo) : 0;
@@ -65,7 +91,7 @@ function start(colony) {
   let speed = [0, 0, 0];
   let fright = 0;
   let clock = 0;
-  let slow = 0;
+  const pace = new Pace(sea);
 
   const tell = (...parts) => $("say").replaceChildren(...parts);
   const greet = () => {
@@ -200,12 +226,7 @@ function start(colony) {
     const seconds = Math.min(0.05, (now - (frame.last ?? now)) / 1000);
     frame.last = now;
     if (!calm) clock += seconds;
-    // Phones and old laptops get fewer pixels instead of fewer frames.
-    slow = nearer(slow, seconds > 0.03 ? 1 : 0, 1.2, seconds);
-    if (slow > 0.85 && sea.quality > 0.5) {
-      sea.quality -= 0.2;
-      slow = 0;
-    }
+    pace.watch(seconds);
     sea.resize();
 
     if (state.playing) {
