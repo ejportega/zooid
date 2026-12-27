@@ -5,7 +5,7 @@ export default {
   name: "heart",
   by: "ejportega",
   from: 0,
-  share: 1,
+  share: 0.3,
   strands: () =>
     range(4, (i) => {
       const round = (i / 4) * TAU;
@@ -21,7 +21,7 @@ export default {
         points: 49,
         colour: [1, 0.62, 0.3],
         width: 0.02,
-        light: 0.4,
+        light: 0.22,
         share: 1,
       };
     }),
