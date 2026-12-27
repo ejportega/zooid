@@ -32,7 +32,7 @@ export default {
           return add(add(root, lean, reach * u), [0, 0, 1], 0.05 * u * wave(t, at * 0.7) + edge * 0.05 * u);
         };
         return [
-          { name: where, path: stem, points: 20, colour: [1, 0.42, 0.34], width: 0.017, light: 0.9, share: 8 },
+          { name: where, path: stem, points: 20, colour: [1, 0.42, 0.34], width: 0.017, light: 0.9, taper: true, share: 8 },
           ...range(BARBS * 2, (i) => {
             const at = 0.1 + (0.88 * (i >> 1)) / BARBS;
             return {
