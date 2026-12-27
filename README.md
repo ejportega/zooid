@@ -32,7 +32,7 @@ A zooid is a single animal in a colony, like a Portuguese man o' war, that lives
 - **Every organ is a set of moving curves.** One function says where a point on a curve is at any moment of a swimming stroke. The 3D page and the picture above both use it, so they always agree.
 - **The picture above has no code in it.** GitHub doesn't run scripts in a README, so one stroke is worked out ahead of time and written into an SVG as animation. Everyone's cell carries their username, so `zooid.svg#yourname` lights up yours.
 - **You never move.** Your place depends only on your cell number and the organs that existed when you arrived.
-- **There is no server.** A GitHub workflow counts the stars and saves the creature to the [`life`](https://github.com/ejportega/zooid/tree/life) branch.
+- **There is no server.** A GitHub workflow counts the stars and saves the creature to the [`life`](https://github.com/ejportega/zooid/tree/life) tag.
 - **There are no dependencies.** It's plain JavaScript and WebGL2.
 
 ```

@@ -9,7 +9,7 @@ on:
     - cron: "17 * * * *"
   push:
     branches: [main]
-    paths: ["src/**", "bin/live.js"]
+    paths: ["src/**", "bin/live.js", ".github/workflows/live.yml"]
   workflow_dispatch:
 
 # One at a time. If many stars arrive at once, the next run catches all of them.
@@ -33,8 +33,8 @@ jobs:
         with:
           node-version: 24
       - run: node bin/live.js grow life
-      # The creature lives on its own branch as a single commit, so main keeps a clean history.
-      - name: Save it to the life branch
+      # The creature lives in a tag that moves with it, so there is no extra branch and main keeps a clean history.
+      - name: Save it to the life tag
         working-directory: life
         run: |
           git init --quiet --initial-branch life
@@ -42,5 +42,5 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add .
           git commit --quiet --message "Alive"
-          git push --quiet --force "https://x-access-token:$GITHUB_TOKEN@github.com/$GITHUB_REPOSITORY.git" life
+          git push --quiet --force "https://x-access-token:$GITHUB_TOKEN@github.com/$GITHUB_REPOSITORY.git" HEAD:refs/tags/life
       - run: node bin/live.js answer life
