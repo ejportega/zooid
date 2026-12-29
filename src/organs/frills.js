@@ -5,7 +5,7 @@ const COUNT = 4;
 /** Ruffled ribbons under the mouth. */
 export default {
   name: "frills",
-  by: "ejportega",
+  by: "enqop",
   from: 25,
   share: 3,
   strands: (size) =>

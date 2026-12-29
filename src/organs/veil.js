@@ -6,7 +6,7 @@ const COUNT = 36;
 /** A curtain of threads, longer than everything else. */
 export default {
   name: "veil",
-  by: "ejportega",
+  by: "enqop",
   from: 1000,
   share: 4,
   strands: (size) =>

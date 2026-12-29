@@ -6,7 +6,7 @@ const COUNT = 10;
 /** Long arms that hang from the rim and trail behind every stroke. They get longer as it grows. */
 export default {
   name: "arms",
-  by: "ejportega",
+  by: "enqop",
   from: 0,
   share: 4,
   strands: (size) =>

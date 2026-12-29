@@ -3,7 +3,7 @@ import { TAU, range, stroke } from "../shape.js";
 /** Four rings of warm light inside the bell, like a moon jelly's. They swell with every stroke. */
 export default {
   name: "heart",
-  by: "ejportega",
+  by: "enqop",
   from: 0,
   share: 0.3,
   strands: () =>
