@@ -6,7 +6,7 @@ const COUNT = 12;
 /** Small hooks around the rim, each with a light at the end. */
 export default {
   name: "lanterns",
-  by: "ejportega",
+  by: "enqop",
   from: 200,
   share: 2,
   strands: () =>

@@ -14,7 +14,7 @@ const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 // On GitHub Pages the address says which repository this is, so a fork's page shows the fork's creature.
 const owner = location.hostname.match(/^([\w-]+)\.github\.io$/)?.[1];
-const repo = owner ? `${owner}/${location.pathname.split("/")[1] || "zooid"}` : "ejportega/zooid";
+const repo = owner ? `${owner}/${location.pathname.split("/")[1] || "zooid"}` : "enqop/zooid";
 $("star").href = `https://github.com/${repo}`;
 
 async function load() {

@@ -7,7 +7,7 @@ const BARBS = 22;
 /** Feathers like an axolotl's: three on each side, a stem with barbs along it. */
 export default {
   name: "gills",
-  by: "ejportega",
+  by: "enqop",
   from: 0,
   share: 4,
   strands: (size) =>

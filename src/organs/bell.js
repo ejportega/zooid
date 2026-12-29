@@ -21,7 +21,7 @@ export function surface(down, round, t) {
 
 export default {
   name: "bell",
-  by: "ejportega",
+  by: "enqop",
   from: 0,
   share: 5,
   strands: () => [
